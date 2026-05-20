@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalia - Test Finalizado</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Candal&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-principal: #F04F78;
+            --fondo-crema: #FFF8F0;
+            --texto-oscuro: #5C3A46;
+            --naranja-alerta: #F4A261;
+        }
+
+        body {
+            font-family: 'Candal', sans-serif;
+            background-color: var(--fondo-crema);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .mensaje-container {
+            background-color: white;
+            padding: 40px 50px 50px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            border-top: 10px solid var(--rosa-principal);
+        }
+
+        .logo-kalia {
+            width: 160px;
+            height: auto;
+            margin-top: -80px; /* Esto hace que Kalia sobresalga un poco hacia arriba de la tarjeta */
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--texto-oscuro);
+            font-size: 2.5em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* Usamos una letra más legible para los textos informativos */
+        p {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .contacto {
+            color: var(--naranja-alerta);
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        .btn-rosa {
+            font-family: 'Candal', sans-serif;
+            background-color: var(--rosa-principal);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 30px;
+            display: inline-block;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(240, 79, 120, 0.3);
+        }
+
+        .btn-rosa:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mensaje-container">
+        <img src="{% static 'evaluaciones/img/Kalia sin fondoo.png' %}" alt="Kalia Feliz" class="logo-kalia">
+        
+        <h1>Test finalizado. ¡Buen trabajo!</h1>
+        
+        <p>Enviaremos el informe con los resultados al email registrado.</p>
+        <p class="contacto">En caso de no recibirlo, contáctenos a través de hola@kalia.com.</p>
+        
+        <a href="{% url 'inicio' %}" class="btn-rosa">Volver al inicio</a>
+    </div>
+
+</body>
+</html>

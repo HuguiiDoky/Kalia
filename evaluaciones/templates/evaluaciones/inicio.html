@@ -1,0 +1,278 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalia - Test de Discalculia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Candal&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-principal: #F04F78;
+            --rosa-oscuro: #A62655;
+            --amarillo-kalia: #FFCA40;
+            --fondo-crema: #FFF8F0;
+            --texto-oscuro: #5C3A46;
+            --gris-claro: #F5F5F5;
+            --borde-gris: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Candal', sans-serif;
+            background-color: var(--fondo-crema);
+            color: var(--texto-oscuro);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        /* Encabezado principal */
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-kalia {
+            max-width: 250px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .header-section h1 {
+            color: var(--rosa-principal);
+            font-size: 2.5em;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header-section h2 {
+            color: var(--amarillo-kalia);
+            font-size: 1.5em;
+            margin: 10px 0 0 0;
+        }
+
+        /* Tarjeta del formulario */
+        .form-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 40px;
+            max-width: 850px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            border: 2px solid var(--fondo-crema);
+        }
+
+        /* Columna Izquierda: Campos del formulario */
+        .form-left {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 0.9em;
+            color: var(--texto-oscuro);
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select {
+            font-family: 'Candal', sans-serif;
+            background-color: var(--gris-claro);
+            border: 1px solid var(--borde-gris);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1em;
+            color: var(--texto-oscuro);
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--amarillo-kalia);
+            background-color: white;
+        }
+
+        /* Checkbox especial */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        /* Separador visual */
+        .divider {
+            border-top: 1px dashed var(--borde-gris);
+            margin: 10px 0;
+        }
+
+        /* Columna Derecha: Botón de acción */
+        .form-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-left: 2px solid var(--rosa-principal);
+            padding-left: 40px;
+            text-align: center;
+        }
+
+        .btn-rosa {
+            font-family: 'Candal', sans-serif;
+            background-color: var(--rosa-principal);
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            font-size: 1.3em;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(240, 79, 120, 0.3);
+        }
+
+        .btn-rosa:hover {
+            transform: scale(1.05);
+        }
+
+        .terms-text {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más legible para textos legales pequeños */
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 20px;
+            line-height: 1.4;
+        }
+
+        .terms-text span {
+            color: var(--rosa-principal);
+        }
+
+        /* Diseño responsivo para pantallas pequeñas */
+        @media (max-width: 768px) {
+            .form-card {
+                flex-direction: column;
+            }
+            .form-right {
+                border-left: none;
+                border-top: 2px solid var(--rosa-principal);
+                padding-left: 0;
+                padding-top: 30px;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section">
+        <img src="{% static 'evaluaciones/img/Kalia sin fondoo.png' %}" alt="Logo Kalia" class="logo-kalia">
+        <h1>Test de Discalculia Kalia</h1>
+        <h2>Donde Jugar Es El Primer Paso Para Brillar</h2>
+    </div>
+
+    <form class="form-card" method="POST" action="{% url 'ejercicio_1' %}">
+        {% csrf_token %}
+        
+        <div class="form-left">
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Alias del niño</label>
+                    <input type="text" name="alias_nino" placeholder="Ej. Kalia" required>
+                </div>
+                <div class="form-group">
+                    <label>Género</label>
+                    <select name="genero">
+                        <option value="">Selecciona...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="necesidades" name="necesidades">
+                <label for="necesidades" style="margin:0;">¿Tiene necesidades específicas de apoyo educativo?</label>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Edad</label>
+                    <input type="number" name="edad" placeholder="Años" min="4" max="15" required>
+                </div>
+                <div class="form-group">
+                    <label>Grado Escolar</label>
+                    <select name="grado" required>
+                        <option value="">Selecciona curso...</option>
+                        <option value="k1">Kínder 1</option>
+                        <option value="k2">Kínder 2</option>
+                        <option value="k3">Kínder 3</option>
+                        <option value="p1">1º de Primaria</option>
+                        <option value="p2">2º de Primaria</option>
+                        <option value="p3">3º de Primaria</option>
+                        <option value="p4">4º de Primaria</option>
+                        <option value="p5">5º de Primaria</option>
+                        <option value="p6">6º de Primaria</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Correo para recibir resultados</label>
+                    <input type="email" name="email_tutor" placeholder="tu@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Relación con el niño</label>
+                    <select name="relacion" required>
+                        <option value="">Selecciona...</option>
+                        <option value="padre">Padre / Madre</option>
+                        <option value="familiar">Familiar</option>
+                        <option value="maestro">Docente / Maestro</option>
+                        <option value="psicologo">Psicopedagogo</option>
+                    </select>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="form-right">
+            <button type="submit" class="btn-rosa">Empezar el Test</button>
+            <p class="terms-text">
+                Al pulsar "Empezar el Test", aceptas nuestra <span>Política de privacidad</span> y el uso de datos para fines de evaluación.
+            </p>
+        </div>
+    </form>
+
+</body>
+</html>
