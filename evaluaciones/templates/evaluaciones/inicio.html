@@ -19,6 +19,8 @@
             --texto-oscuro: #5C3A46;
             --gris-claro: #F5F5F5;
             --borde-gris: #E0E0E0;
+            --azul-claro: #457B9D;
+            --rosita: #F584A1;
         }
 
         body {
@@ -29,7 +31,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 40px 20px;
+            padding-top: 40px;
             min-height: 100vh;
         }
 
@@ -37,6 +39,7 @@
         .header-section {
             text-align: center;
             margin-bottom: 30px;
+            padding: 0 20px;
         }
 
         .logo-kalia {
@@ -65,7 +68,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             padding: 40px;
             max-width: 850px;
-            width: 100%;
+            width: 90%;
             display: flex;
             gap: 40px;
             border: 2px solid var(--fondo-crema);
@@ -161,7 +164,7 @@
         }
 
         .terms-text {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente más legible para textos legales pequeños */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             font-size: 0.8em;
             color: #888;
             margin-top: 20px;
@@ -170,6 +173,191 @@
 
         .terms-text span {
             color: var(--rosa-principal);
+        }
+
+        /* --- ESTILOS DE LAS SECCIONES VISUALES INFERIORES --- */
+        .features-section {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 70px;
+            margin-bottom: 50px;
+            width: 100%;
+            max-width: 900px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .feature-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h3 {
+            color: var(--texto-oscuro);
+            font-size: 1.3em;
+            margin: 0 0 10px 0;
+        }
+
+        .feature-item p {
+            color: #666;
+            font-size: 0.95em;
+            margin: 0;
+            line-height: 1.4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .info-section {
+            background-color: white;
+            width: 100%;
+            padding: 70px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.03);
+            z-index: 1;
+        }
+
+        .info-container {
+            max-width: 800px;
+        }
+
+        .info-container h2 {
+            color: var(--texto-oscuro);
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            margin-top: 0;
+        }
+
+        .info-container p {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .info-warning {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+            color: var(--texto-oscuro);
+        }
+
+        .warning-img {
+            width: 120px;
+            height: auto;
+        }
+
+        /* --- ESTILOS DE LA NUEVA SECCIÓN ROSA --- */
+        .how-it-works-section {
+            background-color: var(--rosita);
+            width: 100%;
+            padding: 70px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .how-it-works-section h2 {
+            font-size: 2.2em;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .how-it-works-section p {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1.15em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .logo-kalia-bottom {
+            max-width: 220px;
+            height: auto;
+            margin-top: 30px;
+        }
+
+        /* --- ESTILOS DEL PIE DE PÁGINA (FOOTER) --- */
+        .site-footer {
+            background-color: var(--texto-oscuro);
+            color: white;
+            width: 100%;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95em;
+        }
+
+        .footer-content {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start; /* Alinea los elementos arriba */
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .developer-info p {
+            margin: 8px 0;
+            color: #ddd;
+            line-height: 1.5;
+        }
+
+        .developer-info strong {
+            color: var(--amarillo-kalia);
+            font-family: 'Candal', sans-serif;
+            font-size: 1.5em;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .social-media {
+            display: flex;
+            flex-direction: column; /* Apila los iconos de arriba a abajo */
+            gap: 15px;
+        }
+
+        .social-media a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Hace que las palabras "GitHub:", "Instagram:" se vean amarillas */
+        .social-media a strong {
+            color: var(--amarillo-kalia);
+            font-weight: bold;
+        }
+
+        .social-media a:hover {
+            color: var(--rosa-principal);
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
         }
 
         /* Diseño responsivo para pantallas pequeñas */
@@ -185,6 +373,20 @@
             }
             .form-row {
                 flex-direction: column;
+            }
+            .features-section {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+            .social-media {
+                align-items: flex-start; /* Centra la lista en móviles */
+                display: inline-flex;
+                text-align: left;
             }
         }
     </style>
@@ -232,15 +434,15 @@
                     <label>Grado Escolar</label>
                     <select name="grado" required>
                         <option value="">Selecciona curso...</option>
-                        <option value="k1">Kínder 1</option>
-                        <option value="k2">Kínder 2</option>
-                        <option value="k3">Kínder 3</option>
                         <option value="p1">1º de Primaria</option>
                         <option value="p2">2º de Primaria</option>
                         <option value="p3">3º de Primaria</option>
                         <option value="p4">4º de Primaria</option>
                         <option value="p5">5º de Primaria</option>
                         <option value="p6">6º de Primaria</option>
+                        <option value="p1">1º de Secundaria</option>
+                        <option value="p2">2º de Secundaria</option>
+                        <option value="p3">3º de Secundaria</option>
                     </select>
                 </div>
             </div>
@@ -273,6 +475,63 @@
             </p>
         </div>
     </form>
+
+    <div class="features-section">
+        <div class="feature-item">
+            <img src="{% static 'evaluaciones/img/reloj.png' %}" alt="Test rápido" class="feature-img">
+            <h3>Test rápido</h3>
+            <p>¡Pocos minutos!<br>Para PC.</p>
+        </div>
+        <div class="feature-item">
+            <img src="{% static 'evaluaciones/img/ninos.png' %}" alt="Para niños" class="feature-img">
+            <h3>De 5 a 14 años</h3>
+            <p>Válido para niños de<br>1º de Primaria a 3º de Secundaria.</p>
+        </div>
+        <div class="feature-item">
+            <img src="{% static 'evaluaciones/img/profesionales.png' %}" alt="Para profesionales" class="feature-img">
+            <h3>Para familias y profesionales</h3>
+            <p>Pensado para padres, profesores<br>y especialistas.</p>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <div class="info-container">
+            <h2>¿Qué es la discalculia?</h2>
+            <p>La discalculia es un trastorno específico del aprendizaje caracterizado por dificultades en la correcta adquisición de las habilidades aritméticas.</p>
+            <p>Tiene una prevalencia similar a la de la dislexia, entre el 5% y 10%.</p>
+            <p>Un diagnóstico temprano disminuye el riesgo de bajo rendimiento en matemáticas y facilita la eficacia de los tratamientos.</p>
+            
+            <div class="info-warning">
+                <img src="{% static 'evaluaciones/img/alerta.png' %}" alt="Alerta" class="warning-img">
+                <p style="margin:0; font-family: 'Candal', sans-serif;">¡Sin embargo, no todos los niños con dificultades en matemáticas tienen discalculia!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="how-it-works-section">
+        <h2>¿Cómo funciona el Test de Kalia?</h2>
+        <p>Kalia ayuda a profesionales a detectar el riesgo de que un niño padediscalculia mediante pruebas interactivas diseñadas específicamente para medir diferentes habilidades matemáticas, como la comparación de cantidades y la aritmética básica.</p>
+        <p>A través de un entorno gamificado y amigable, registramos la precisión y la velocidad de respuesta del niño (latencia). De esta manera, obtenemos métricas altamente confiables para la evaluación sin generar el estrés de un examen tradicional.</p>
+        
+        <img src="{% static 'evaluaciones/img/Kalia sin fondo.png' %}" alt="Kalia Logo" class="logo-kalia-bottom">
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="developer-info">
+                <strong>Plataforma Kalia</strong>
+                <p>Desarrollado por Hugo Yael Castrejón Salgado</p>
+                <p>Ingeniería en Sistemas Computacionales</p>
+                <p>Universidad Hipócrates</p>
+            </div>
+            <div class="social-media">
+                <a href="#"><img src="{% static 'evaluaciones/img/github.png' %}" alt="GitHub" class="social-icon"> <strong>GitHub:</strong> @HuguiiDoky</a>
+                <a href="#"><img src="{% static 'evaluaciones/img/instagram.png' %}" alt="Instagram" class="social-icon"> <strong>Instagram:</strong> @huguidoky.exe</a>
+                <a href="#"><img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Personal:</strong> castrejonsalgadohugo@gmail.com</a>
+                <a href="#"><img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Institucional:</strong> a23010112@uhipocrates.edu.mx</a>
+            </div>
+        </div>
+    </footer>
 
 </body>
 </html>
