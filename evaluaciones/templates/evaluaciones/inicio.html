@@ -309,7 +309,7 @@
             max-width: 1000px;
             display: flex;
             justify-content: space-between;
-            align-items: flex-start; /* Alinea los elementos arriba */
+            align-items: flex-start;
             flex-wrap: wrap;
             gap: 40px;
         }
@@ -331,7 +331,7 @@
 
         .social-media {
             display: flex;
-            flex-direction: column; /* Apila los iconos de arriba a abajo */
+            flex-direction: column;
             gap: 15px;
         }
 
@@ -344,7 +344,6 @@
             gap: 12px;
         }
 
-        /* Hace que las palabras "GitHub:", "Instagram:" se vean amarillas */
         .social-media a strong {
             color: var(--amarillo-kalia);
             font-weight: bold;
@@ -384,7 +383,7 @@
                 align-items: center;
             }
             .social-media {
-                align-items: flex-start; /* Centra la lista en móviles */
+                align-items: flex-start;
                 display: inline-flex;
                 text-align: left;
             }
@@ -525,10 +524,23 @@
                 <p>Universidad Hipócrates</p>
             </div>
             <div class="social-media">
-                <a href="#"><img src="{% static 'evaluaciones/img/github.png' %}" alt="GitHub" class="social-icon"> <strong>GitHub:</strong> @HuguiiDoky</a>
-                <a href="#"><img src="{% static 'evaluaciones/img/instagram.png' %}" alt="Instagram" class="social-icon"> <strong>Instagram:</strong> @huguidoky.exe</a>
-                <a href="#"><img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Personal:</strong> castrejonsalgadohugo@gmail.com</a>
-                <a href="#"><img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Institucional:</strong> a23010112@uhipocrates.edu.mx</a>
+                <!-- Enlaces con redirección y apertura en nueva pestaña (_blank) -->
+                <a href="https://github.com/HuguiiDoky" target="_blank" rel="noopener noreferrer">
+                    <img src="{% static 'evaluaciones/img/github.png' %}" alt="GitHub" class="social-icon"> <strong>GitHub:</strong> @HuguiiDoky
+                </a>
+                
+                <a href="https://www.instagram.com/huguidoky.exe" target="_blank" rel="noopener noreferrer">
+                    <img src="{% static 'evaluaciones/img/instagram.png' %}" alt="Instagram" class="social-icon"> <strong>Instagram:</strong> @huguidoky.exe
+                </a>
+                
+                <!-- Enlaces con 'mailto:' para abrir la aplicación de correos -->
+                <a href="mailto:castrejonsalgadohugo@gmail.com">
+                    <img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Personal:</strong> castrejonsalgadohugo@gmail.com
+                </a>
+                
+                <a href="mailto:a23010112@uhipocrates.edu.mx">
+                    <img src="{% static 'evaluaciones/img/correo.png' %}" alt="Correo" class="social-icon"> <strong>Institucional:</strong> a23010112@uhipocrates.edu.mx
+                </a>
             </div>
         </div>
     </footer>
